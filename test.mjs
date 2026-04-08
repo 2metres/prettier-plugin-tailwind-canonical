@@ -54,8 +54,16 @@ describe("renameClass", () => {
     assert.equal(renameClass("ring"), "ring-3");
   });
 
-  it("renames ring-inset → inset-ring", () => {
-    assert.equal(renameClass("ring-inset"), "inset-ring");
+  it("renames shadow-xs → shadow-2xs", () => {
+    assert.equal(renameClass("shadow-xs"), "shadow-2xs");
+  });
+
+  it("renames inset-shadow-xs → inset-shadow-2xs", () => {
+    assert.equal(renameClass("inset-shadow-xs"), "inset-shadow-2xs");
+  });
+
+  it("renames outline → outline-solid", () => {
+    assert.equal(renameClass("outline"), "outline-solid");
   });
 
   it("renames outline-none → outline-hidden", () => {
@@ -91,6 +99,24 @@ describe("renameClass", () => {
 
   it("renames with variant + important: hover:!shadow → hover:!shadow-sm", () => {
     assert.equal(renameClass("hover:!shadow"), "hover:!shadow-sm");
+  });
+
+  // Canonical renames (bg/object positions)
+  it("renames bg-left-top → bg-top-left", () => {
+    assert.equal(renameClass("bg-left-top"), "bg-top-left");
+  });
+
+  it("renames object-right-bottom → object-bottom-right", () => {
+    assert.equal(renameClass("object-right-bottom"), "object-bottom-right");
+  });
+
+  // Misc renames
+  it("renames order-none → order-0", () => {
+    assert.equal(renameClass("order-none"), "order-0");
+  });
+
+  it("renames break-words → wrap-break-word", () => {
+    assert.equal(renameClass("break-words"), "wrap-break-word");
   });
 
   // No false positives

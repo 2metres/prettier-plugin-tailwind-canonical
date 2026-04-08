@@ -4,30 +4,17 @@
   "description": "Prettier plugin that auto-fixes deprecated Tailwind CSS class names to their v4 canonical equivalents",
   "type": "module",
   "main": "index.mjs",
-  "exports": {
-    ".": "./index.mjs"
-  },
-  "files": [
-    "index.mjs",
-    "renames.mjs",
-    "transform.mjs"
-  ],
+  "exports": { ".": "./index.mjs" },
+  "files": ["index.mjs", "renames.mjs", "transform.mjs"],
   "scripts": {
-    "test": "node --test test.mjs"
+    "test": "node --test test.mjs",
+    "sync": "node sync-renames.mjs",
+    "postinstall": "node sync-renames.mjs"
   },
-  "keywords": [
-    "prettier",
-    "prettier-plugin",
-    "tailwindcss",
-    "tailwind",
-    "v4",
-    "canonical",
-    "migration"
-  ],
-  "peerDependencies": {
-    "prettier": ">=3.0.0"
-  },
+  "keywords": ["prettier", "prettier-plugin", "tailwindcss", "tailwind", "v4", "canonical", "migration"],
+  "peerDependencies": { "prettier": ">=3.0.0" },
   "devDependencies": {
+    "@tailwindcss/upgrade": "^4.1.4",
     "prettier": "^3.8.1"
   },
   "license": "MIT"
