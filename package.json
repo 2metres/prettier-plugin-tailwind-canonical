@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test test.mjs",
     "sync": "node sync-renames.mjs",
-    "postinstall": "node sync-renames.mjs"
+    "prepare": "node sync-renames.mjs",
+    "prepublishOnly": "node sync-renames.mjs && node --test test.mjs"
   },
   "keywords": ["prettier", "prettier-plugin", "tailwindcss", "tailwind", "v4", "canonical", "migration"],
   "peerDependencies": { "prettier": ">=3.0.0" },
